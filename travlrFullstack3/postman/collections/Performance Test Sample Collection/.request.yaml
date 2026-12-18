@@ -1,0 +1,26 @@
+$kind: http-request
+name: ""
+url: http://localhost:3000/api/trips/GALR210214
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response time is less than 200ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(200);
+      });
+
+      pm.test("Response body is an array", function () {
+          pm.expect(pm.response.json()).to.be.an('array');
+      });
+
+      pm.test("Response contains trip details", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData[0]).to.have.property('code', 'GALR210214');
+          pm.expect(jsonData[0]).to.have.property('name', 'Gale Reef');
+      });
+    language: text/javascript
+order: 1000
